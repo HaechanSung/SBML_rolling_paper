@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SBML 롤링페이퍼</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --fg:#1a1a1a; --muted:#8a8a85;
+  --line:#e8e8e3; --accent:#2f6f5f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121313; --card:#1b1c1c; --fg:#ececea; --muted:#8e908d;
+    --line:#2a2b2b; --accent:#7fc0ab;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo",
+              "Noto Sans KR","Malgun Gothic",sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:660px;margin:0 auto;padding:72px 16px 96px}
+header{margin-bottom:48px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-size:30px;line-height:1.3;font-weight:650;margin:0 0 10px;letter-spacing:-.01em}
+h1 .to{color:var(--muted);font-weight:450;font-size:20px;margin-left:4px}
+.count{color:var(--muted);font-size:14px;margin:0}
+.rule{height:1px;background:var(--line);border:0;margin:40px 0}
+.letter{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:28px 26px 22px; margin:0 0 18px;
+  animation:rise .5s ease both;
+}
+.letter .body{white-space:pre-wrap;word-break:break-word;font-size:16px;margin:0}
+.letter .from{
+  margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);
+  text-align:right;font-size:14px;color:var(--muted);
+}
+.letter .from b{color:var(--accent);font-weight:600}
+footer{margin-top:56px;text-align:center;color:var(--muted);font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:64px 0}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.letter{animation:none}}
+@media print{
+  body{background:#fff}
+  .letter{break-inside:avoid;animation:none;border-color:#ddd}
+}
+
+.wrap{text-align:center;padding-top:120px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Rolling Paper</p>
+  <h1>SBML 롤링페이퍼</h1>
+  <p class="count">각자에게 전달된 QR 코드로만 열 수 있어요.</p>
+</div>
+</body>
+</html>
