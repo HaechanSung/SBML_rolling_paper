@@ -56,10 +56,23 @@ def read_text(path):
     return data.decode("utf-8", errors="replace")
 
 
-def parse_letter(path):
+def sender_from_filename(stem, recipient):
+    """'Jonas_김철수' -> '김철수'. 받는 사람 접두사와 정렬용 번호를 떼어냅니다."""
+    name = stem
+    for sep in ("_", "-", " "):
+        prefix = recipient + sep
+        if name.lower().startswith(prefix.lower()):
+            name = name[len(prefix):]
+            break
+    name = ORDER_PREFIX_RE.sub("", name).strip()
+    return name or stem
+
+
+def parse_letter(path, recipient):
     """txt 한 장 -> (보낸이, 본문).
 
-    첫 줄이 'From: 이름' 이면 그걸 보낸이로 쓰고, 아니면 파일 이름을 씁니다.
+    첫 줄이 'From: 이름' 이면 그걸 보낸이로 쓰고,
+    아니면 파일 이름(`<받는사람>_<보낸사람>.txt`)에서 보낸이를 뽑습니다.
     """
     raw = read_text(path).replace("\r\n", "\n").replace("\r", "\n")
     lines = raw.split("\n")
@@ -77,7 +90,7 @@ def parse_letter(path):
                 idx += 1
 
     if sender is None:
-        sender = ORDER_PREFIX_RE.sub("", path.stem).strip() or path.stem
+        sender = sender_from_filename(path.stem, recipient)
         idx = 0
 
     body = "\n".join(lines[idx:]).strip("\n")
@@ -104,7 +117,7 @@ def collect():
         files = sorted((LETTERS / name).glob("*.txt"), key=lambda p: p.name)
         letters = []
         for f in files:
-            sender, body = parse_letter(f)
+            sender, body = parse_letter(f, name)
             if body.strip():
                 letters.append({"sender": sender, "body": body, "file": f.name})
         out.append({"name": name, "token": info["token"], "letters": letters})
