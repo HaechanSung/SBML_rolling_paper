@@ -50,6 +50,13 @@ python3 build.py
 
 별도 패키지 설치가 필요 없습니다(표준 라이브러리만 사용).
 
+푸시 전에 결과만 확인하고 싶으면:
+
+```bash
+./preview.sh          # 빌드 + 열어볼 파일 경로 출력
+./preview.sh serve    # 빌드 + http://localhost:8765/
+```
+
 생성물:
 
 | 경로 | 내용 |
@@ -97,6 +104,7 @@ Branch: `main` / 폴더 `/docs` 로 지정합니다.
 | 파일 | 역할 |
 |---|---|
 | `build.py` | txt 수집 → 페이지·QR 생성 |
+| `preview.sh` | 빌드 후 로컬에서 바로 확인 |
 | `qrgen.py` | 의존성 없는 QR 코드 생성기 (byte 모드, EC 레벨 M, 버전 1–10) |
 | `site.json` | 사이트 주소·제목 |
 | `recipients.json` | 받는 사람별 토큰 (지우지 마세요) |
